@@ -16,19 +16,23 @@ static void collect_node_statistics(struct node *node,
   if (S_ISREG(node->vstat.st_mode)) {
     stats->files++;
     stats->total_bytes += node->vstat.st_size;
+    rwmutex_read_unlock(&node->lock);
   } else if (S_ISLNK(node->vstat.st_mode)) {
     stats->symlinks++;
+    rwmutex_read_unlock(&node->lock);
   } else if (S_ISDIR(node->vstat.st_mode)) {
     stats->directories++;
 
     struct direntry *entry = (struct direntry *)node->data;
 
+    rwmutex_read_unlock(&node->lock);
     while (entry != NULL) {
       collect_node_statistics(entry->node, stats);
       entry = entry->next;
     }
+  } else {
+    rwmutex_read_unlock(&node->lock);
   }
-  rwmutex_read_unlock(&node->lock);
 }
 
 /* Collect and print filesystem statistics */
