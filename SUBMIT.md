@@ -5,8 +5,41 @@
 - Name: Minas Konstantinos
 - Academic ID: ics21047
 
+## Σύντομη περιγραφή υλοποίησης  -- 3η Εργασία
+Ολα τα τμηματα της εργασιας 3 εφαρμοζονται στον φακελο allocatorAssignment εκτος εννοειται απο την 
+ενσωματωση τους στον κωδικα των memfs και dir.c
 
-## Σύντομη περιγραφή υλοποίησης
+η διαχειρηση της δημιουργιας και επεξεργασιας των blocks που συνδεονται στις free_lists καθως και η επεξεργασια των header 
+εγινε με mutex , 1 για καθε λιστα.
+
+Παρακατω ειναι τα test με τους χρονους που εγιναν. Ο πρωτος χρονος ειναι με το δικο μου allocator 
+ενω ο δευτερος εγινε με τους standard allocators
+
+Perfomance Tests(first time is with my allocator)
+----------------------------------------------
+-----------1st Test/Single----------------
+real	0m6.812s      real	0m6.482s
+-----------2nd Test/Single----------------
+real	0m6.742s      real	0m6.638s
+-----------3rd Test/Single-----------------
+real	0m6.470s      real	0m6.781s
+-----------4th Test/Single-----------------
+real	0m6.815s      real	0m6.626s
+-----------5th Test/Single-----------------
+real	0m6.815s      real	0m6.649s
+-----------1st Test/Multi------------------
+real	0m6.754s      real	0m6.637s
+-----------2nd Test/Multi-----------------
+real	0m6.876s      real	0m6.661s
+-----------3rd Test/Multi-----------------
+real	0m6.786s      real	0m6.665s
+-----------4th Test/Multi-----------------
+real	0m6.778s      real	0m6.500s
+-----------5th Test/Multi-----------------
+real	0m6.808s      real	0m6.690s
+
+
+## Σύντομη περιγραφή υλοποίησης  -- 2η Εργασία
 To project διαθετει git repo το οποιο διαθετει 2 branches(main, Step4)
 Το main branch διαθετει την υλοποιηση ολου μεχρι το Step3 καθως και 10% bonus
 To Step4 branch διαθετει την υλοποιση του Step4 και υποστηριζει ολα τα ζητουμενα της εργασιας.
